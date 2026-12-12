@@ -92,10 +92,10 @@ int main() {
                 cout << "Emergency: " << highestPriority.description << endl;
                 cout << "Priority: " << highestPriority.priority << endl;
                 cout << "Location: " << highestPriority.location << endl;
-                cout << "Route:\n";
                 if (route.path.empty()) {
-                    cout << "There is no route" << endl;
+                    cout << "WARNING: " << highestPriority.location << " is currently unreachable" << endl;
                 } else {
+                    cout << "Route:\n";
                     graph.printRoute(route);
                     cout << "Estimated travel time: " << route.totalTime << " minutes." << endl;
                 }
