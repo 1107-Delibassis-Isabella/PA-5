@@ -70,22 +70,22 @@ int main() {
             } else {
                 Emergency highestPriority;
                 highestPriority = dispatchQueue.peek();
-                cout << "The highest-priority emergency is: ";
+                cout << "The highest-priority emergency is: " << endl;
                 cout << "Call " << highestPriority.callID << ": " << highestPriority.description << " at " << highestPriority.location << " Priority " << highestPriority.priority << endl;
             }
         } else if (choice == 3) {
             if (dispatchQueue.empty()) {
-                cout << "There are no calls to be viewed" << endl;
+                cout << "There are no calls to be dispatched" << endl;
             } else {
-                Emergency highestPriority = dispatchQueue.peek();
-                int station = graph.getLocationIndex("FireStation");
+                Emergency highestPriority = dispatchQueue.peek(); //will check the highest priority
+             int station = graph.getLocationIndex("FireStation");
                 int destination = graph.getLocationIndex(highestPriority.location);
                 if (station == -1 || destination == -1) {
                     //cout << "Station and/or emergency location cannot be found" << endl;
                     station = 0;
                     destination = 1;
                 }
-                highestPriority = dispatchQueue.removeMax();
+                highestPriority = dispatchQueue.removeMax(); //removes the highest priority
                 Route route = graph.shortestPath(station, destination);
                 cout << "====================================\nDISPATCHING EMERGENCY\n====================================" << endl;
                 cout << "Call: " << highestPriority.callID << endl;
