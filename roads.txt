@@ -1,0 +1,8 @@
+FireStation Downtown 8
+FireStation Hospital 5
+Hospital University 4
+Downtown University 3
+Downtown Airport 12
+University Airport 7
+University Warehouse 6
+Airport Warehouse 4

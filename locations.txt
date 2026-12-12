@@ -1,0 +1,7 @@
+FireStation
+Hospital
+Downtown
+University
+Airport
+Warehouse
+PoliceStation
