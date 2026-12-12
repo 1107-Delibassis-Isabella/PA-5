@@ -1,13 +1,12 @@
 #include "CityGraph.h"
 
-void CityGraph::dfsHelper(int start, vector<bool>& visited, vector<int>& result) const {
-    visited[start] = true;
-    result.push_back(start);
-    //cout << start << " ";
-    for (const Edge& e : adjacencyList[start]) {
+void CityGraph::dfsHelper(int start, vector<bool>& visited, vector<int>& result) const { //will help with DFS function
+    visited[start] = true; //marks first node, start, as visited
+    result.push_back(start); 
+    for (const Edge& e : adjacencyList[start]) { //visits all unvisted neighbors
         int next = e.destination;
         if (next >= 0 && next < locations.size() && !visited[next]) {
-            dfsHelper(next, visited, result);
+            dfsHelper(next, visited, result); //recursive
         }
     }
 }
@@ -66,26 +65,24 @@ void CityGraph::display() const {
 
 vector<int> CityGraph::BFS(int start) const {
     int n = locations.size();
-    vector <bool> visited(n, false);
+    vector <bool> visited(n, false); //initializes the visited neighbors as not visited for now
     vector<int> res;
 
-    if (start < 0 || start >= n) {
+    if (start < 0 || start >= n) { //checks and makes sure that the start value is within range
         return res;
     }
-    queue<int> q;
-
-    //int src = 0;
-    visited[start] = true;
-    q.push(start);
+    queue<int> q; //First-in First-out
+    visited[start] = true; //marks first node/starting location as visited in order to not be added
+    q.push(start); //makes the queue not empty so it isn't empty for the whlie loop
 
     while((!q.empty())) {
-        int current = q.front();
-        q.pop();
-        res.push_back(current);
+        int current = q.front(); //reads the front value of the queue
+        q.pop(); //removes the item in front of the queue
+        res.push_back(current); //moves the front value that was removed from the queue to the back of the vector
         for (const Edge& e : adjacencyList[current]) {
             if (!visited[e.destination]) {
-                visited[e.destination] = true;
-                q.push(e.destination);
+                visited[e.destination] = true; //marks that location is visited
+                q.push(e.destination); //adds the location to the back of the queue
             }
         }
     }
@@ -94,10 +91,10 @@ vector<int> CityGraph::BFS(int start) const {
 
 vector<int> CityGraph::DFS(int start) const {
     int n = locations.size();
-    vector <bool> visited(n, false);
+    vector <bool> visited(n, false); //initializes the visited neighbors as not visited for now
     vector<int> res;
 
-    if (start < 0 || start >= n) {
+    if (start < 0 || start >= n) { //checks and makes sure that the start value is within range
         return res;
     }
     dfsHelper(start, visited, res);
@@ -110,7 +107,7 @@ bool CityGraph::pathExists(int start, int destination) const {
         return false;
     }
     vector<int> reachable = BFS(start);
-    return find(reachable.begin(), reachable.end(), destination) != reachable.end();
+    return find(reachable.begin(), reachable.end(), destination) != reachable.end(); //returns whether destination is reachable from the starting location
 }
 
 void CityGraph::removeRoad(int from, int to) {
